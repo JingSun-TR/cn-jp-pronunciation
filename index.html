@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中日双语发音教练 — CN↔JP Pronunciation Coach</title>
+  <meta name="description" content="基于语音学的中日双语发音教学工具。IPA音标、舌位图、发音对比、AI分析。中国人学日语发音 + 日本人学中文发音。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">🗣 中日发音教练</a>
+      <div class="nav-links">
+        <a href="#cn-learn-jp">🇨🇳→🇯🇵 中国人学日语</a>
+        <a href="#jp-learn-cn">🇯🇵→🇨🇳 日本人学中文</a>
+        <a href="#practice">🎤 录音练习</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>用语音科学攻克发音难关</h1>
+      <p>基于 IPA 音标 · 舌位图 · 超声波影像 · AI 分析<br>
+      中国人学日语发音 / 日本人学中文发音 — 精准对比，科学纠正</p>
+    </section>
+
+    <!-- CN → JP Section -->
+    <section id="cn-learn-jp" class="direction-section">
+      <div class="section-header">
+        <h2>🇨🇳 中国人 → 学日语发音</h2>
+        <p>中国人最容易发错的日语发音，附 IPA 音标、舌位图和练习方法</p>
+      </div>
+      
+      <div class="sound-grid" id="cn-jp-grid"></div>
+    </section>
+
+    <!-- JP → CN Section -->
+    <section id="jp-learn-cn" class="direction-section">
+      <div class="section-header">
+        <h2>🇯🇵 日本人 → 学中文发音</h2>
+        <p>日本人最容易发错的中文发音，附 IPA 音标、舌位图和练习方法</p>
+      </div>
+      
+      <div class="sound-grid" id="jp-cn-grid"></div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="practice-section">
+      <h2>🎤 录音练习</h2>
+      <p>选择发音对，录音跟读，AI 帮你分析</p>
+      
+      <div class="practice-card">
+        <div class="practice-select">
+          <label>选择练习方向</label>
+          <select id="practice-direction">
+            <option value="cn-jp">中国人→日语</option>
+            <option value="jp-cn">日本人→中文</option>
+          </select>
+          
+          <label>选择发音对</label>
+          <select id="practice-pair"></select>
+        </div>
+
+        <div class="practice-target" id="practice-target">
+          <div class="target-word">
+            <span class="target-label">目标发音</span>
+            <span class="target-text" id="target-text"></span>
+            <span class="target-ipa" id="target-ipa"></span>
+          </div>
+        </div>
+
+        <div class="record-area">
+          <button id="record-btn" class="btn-record">
+            <span class="record-icon">⏺</span>
+            <span id="record-text">点击录音跟读</span>
+          </button>
+          <audio id="playback" controls style="display:none;width:100%;margin-top:12px;"></audio>
+          <div id="record-status" class="record-status"></div>
+        </div>
+
+        <div id="ai-result" class="ai-result" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>中日双语发音教练 · 基于发音语音学 · 神戸大学</p>
+    <p><a href="https://github.com/JingSun-TR/cn-jp-pronunciation">GitHub</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
